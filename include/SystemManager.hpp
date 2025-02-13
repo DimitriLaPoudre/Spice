@@ -29,6 +29,13 @@ public:
     private:
         std::string msg;
     };
+    class SystemWarning : public std::exception {
+    public:
+        SystemWarning(const std::string &msg) : msg(msg) {}
+        const char *what() const noexcept override { return msg.c_str(); }
+    private:
+        std::string msg;
+    };
 private:
     std::string _filename;
 };

@@ -8,9 +8,14 @@
 #ifndef ICOMPONENT_HPP_
     #define ICOMPONENT_HPP_
 
+#include "SystemManager.hpp"
 #include <iostream>
+#include <memory>
+#include <unordered_map>
+#include <vector>
 
 namespace nts {
+
 enum Tristate {
     Undefined = (-true),
     True = true,
@@ -24,6 +29,7 @@ public:
     virtual nts::Tristate compute(std::size_t pin) = 0;
     virtual void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) = 0;
 };
+
 }
 
 #endif

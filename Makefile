@@ -9,6 +9,13 @@ CC = g++
 CFLAGS = -Wall -Wextra -Werror -std=c++20 -I./include
 SRC = main.cpp \
 	  SystemManager.cpp \
+	  ComponentFactory.cpp \
+	  AComponent.cpp \
+	  Components/Basic/InputComponent.cpp \
+	  Components/Basic/OutputComponent.cpp \
+	  Components/Basic/TrueComponent.cpp \
+	  Components/Basic/FalseComponent.cpp \
+	  Components/Basic/ClockComponent.cpp \
 
 SRC_DIR = src/
 SRC_PATH = $(addprefix $(SRC_DIR), $(SRC))
@@ -21,6 +28,7 @@ $(NAME): $(OBJ)
 	$(CC) $(OBJ) -o $(NAME)
 $(OBJ_DIR)%.o: $(SRC_DIR)%.cpp
 	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
