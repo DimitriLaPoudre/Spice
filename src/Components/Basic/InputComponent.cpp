@@ -9,7 +9,7 @@
 
 nts::InputComponent::InputComponent()
 {
-    _chipsets.push_back(this);
+    _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
     _value = Undefined;
 }
 
@@ -30,17 +30,6 @@ void nts::InputComponent::simulate(size_t tick)
 
 nts::Tristate nts::InputComponent::compute(size_t pin)
 {
-    nts::Tristate ret = _value;
-
-    if (pin != 1) 
-        return Undefined;
-    for (auto value : _links[pin]) {
-        if (value->compute(1) == Undefined) {
-            ret = Undefined;
-            continue;
-        }
-        if (value->compute(1) == True)
-            return True;
-    }
-    return ret;
+    (void)pin;
+    return _value;
 }

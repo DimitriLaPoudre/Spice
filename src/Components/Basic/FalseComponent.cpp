@@ -9,7 +9,7 @@
 
 nts::FalseComponent::FalseComponent()
 {
-    _chipsets.push_back(this);
+    _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
 }
 
 nts::FalseComponent::~FalseComponent()
@@ -23,7 +23,6 @@ void nts::FalseComponent::simulate(std::size_t tick)
 
 nts::Tristate nts::FalseComponent::compute(std::size_t pin)
 {
-    if (pin != 1)
-        return Undefined;
+    (void)pin;
     return False;
 }

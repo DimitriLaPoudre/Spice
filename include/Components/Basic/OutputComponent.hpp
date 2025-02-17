@@ -12,11 +12,11 @@
 
 namespace nts {
 
-class Output : public AComponent
+class OutputComponent : public AComponent
 {
 public:
-    Output();
-    ~Output();
+    OutputComponent();
+    ~OutputComponent();
     void simulate(std::size_t tick) override;
     nts::Tristate compute(std::size_t pin = 1) override;
 };

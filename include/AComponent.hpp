@@ -9,17 +9,19 @@
     #define ACOMPONENT_HPP_
 
 #include "IComponent.hpp"
+#include <vector>
 
 namespace nts {
 
 class AComponent : public IComponent {
 public:
+    std::string getName() const { return _name; };
     size_t getSize() const { return _chipsets.size(); };
-    void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) override;
+    void setLink(std::size_t pin, nts::IComponent *other, std::size_t otherPin) override;
 protected:
     std::string _name;
-    std::vector<IComponent *> _chipsets;
-    std::unordered_map<std::size_t, std::vector<nts::IComponent *>> _links;
+    bool _isComputing;
+    std::vector<std::pair<IComponent *, std::pair<nts::IComponent *, std::size_t>>> _chipsets;
 };
 
 }

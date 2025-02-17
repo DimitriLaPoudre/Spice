@@ -13,7 +13,7 @@ int main(int ac, char **av)
 
     try {
         sys.run(ac, av);
-    } catch (const nts::SystemManager::SystemCritical &e) {
+    } catch (const nts::SystemException::Critical &e) {
         std::cerr << e.what() << std::endl;
         return 84;
     }

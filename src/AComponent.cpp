@@ -7,10 +7,10 @@
 
 #include "AComponent.hpp"
 
-void nts::AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
+void nts::AComponent::setLink(std::size_t pin, nts::IComponent *other, std::size_t otherPin)
 {
-    if (pin >= _chipsets.size())
-        throw nts::SystemManager::SystemWarning("Pin does not exist");
-    _links[pin].push_back(&other);
-    other.setLink(otherPin, *this, pin);
+    if (_chipsets[pin - 1].second.first != nullptr)
+        _chipsets[pin - 1].second.first->setLink(_chipsets[pin - 1].second.second, nullptr, 0);
+    _chipsets[pin - 1].second.first = other;
+    _chipsets[pin - 1].second.second = otherPin;
 }

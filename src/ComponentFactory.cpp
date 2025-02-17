@@ -7,6 +7,15 @@
 
 #include "ComponentFactory.hpp"
 
+nts::ComponentFactory::ComponentFactory(void)
+{
+    registerComponent("true", []() { return std::make_unique<TrueComponent>(); });
+    registerComponent("false", []() { return std::make_unique<FalseComponent>(); });
+    registerComponent("input", []() { return std::make_unique<InputComponent>(); });
+    registerComponent("output", []() { return std::make_unique<OutputComponent>(); });
+    registerComponent("clock", []() { return std::make_unique<ClockComponent>(); });
+}
+
 void nts::ComponentFactory::registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator)
 {
     _components[type] = std::move(creator);
@@ -15,6 +24,6 @@ void nts::ComponentFactory::registerComponent(const std::string &type, std::func
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(const std::string &type)
 {
     if (_components.find(type) == _components.end())
-        return nullptr;
+        throw SystemException::Critical("Unknown component");
     return _components[type]();
 }

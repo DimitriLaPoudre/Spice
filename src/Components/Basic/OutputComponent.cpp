@@ -7,34 +7,27 @@
 
 #include "Components/Basic/OutputComponent.hpp"
 
-nts::Output::Output(void)
+nts::OutputComponent::OutputComponent(void)
 {
-    _chipsets.push_back(this);
+    _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
 }
 
-nts::Output::~Output()
+nts::OutputComponent::~OutputComponent()
 {
     
 }
 
-void nts::Output::simulate(std::size_t tick)
+void nts::OutputComponent::simulate(std::size_t tick)
 {
     (void)tick;
 }
 
-nts::Tristate nts::Output::compute(std::size_t pin)
+nts::Tristate nts::OutputComponent::compute(std::size_t pin)
 {
-    nts::Tristate ret = False;
-
-    if (pin != 1)
+#ifdef DEBUG
+    std::cout << "Output is computing: " << _chipsets[0].second.first << "." << std::endl;
+#endif
+    if (pin != 1 || _chipsets[0].second.first == nullptr)
         return Undefined;
-    for (auto it : _links[pin]) {
-        if (it->compute(1) == Undefined) {
-            ret = Undefined;
-            continue;
-        }
-        if (it->compute(1) == True)
-            return True;
-    }
-    return ret;
+    return _chipsets[0].second.first->compute(_chipsets[0].second.second);
 }

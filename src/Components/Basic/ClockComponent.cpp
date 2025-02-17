@@ -9,7 +9,7 @@
 
 nts::ClockComponent::ClockComponent()
 {
-    _chipsets.push_back(this);
+    _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
     _value = Undefined;
 }
 
@@ -24,15 +24,14 @@ void nts::ClockComponent::setValue(nts::Tristate value)
 
 void nts::ClockComponent::simulate(std::size_t tick)
 {
+    (void)tick;
     if (_value == Undefined)
         return;
-    for (std::size_t i = 0; i < tick; i++)
-        _value = (_value == True) ? False : True;
+    _value = (_value == True) ? False : True;
 }
 
 nts::Tristate nts::ClockComponent::compute(std::size_t pin)
 {
-    if (pin != 1)
-        return Undefined;
+    (void)pin;
     return _value;
 }

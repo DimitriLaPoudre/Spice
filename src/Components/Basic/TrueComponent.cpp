@@ -9,7 +9,7 @@
 
 nts::TrueComponent::TrueComponent()
 {
-    _chipsets.push_back(this);
+    _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
 }
 
 nts::TrueComponent::~TrueComponent()
@@ -23,7 +23,9 @@ void nts::TrueComponent::simulate(std::size_t tick)
 
 nts::Tristate nts::TrueComponent::compute(std::size_t pin)
 {
-    if (pin != 1)
-        return Undefined;
+#ifdef DEBUG
+    std::cout << "True is computing." << std::endl;
+#endif
+    (void)pin;
     return True;
 }

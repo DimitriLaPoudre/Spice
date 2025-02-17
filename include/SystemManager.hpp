@@ -9,7 +9,18 @@
     #define SYSTEMMANAGER_HPP_
 
 #include <iostream>
-#define DEBUG 1
+#include <csignal>
+#include <fstream>
+#include <sstream>
+#include <memory>
+#include <unordered_map>
+#include <map>
+#include <vector>
+#include <functional>
+
+#include "IComponent.hpp"
+#include "ComponentFactory.hpp"
+#include "SystemError.hpp"
 
 namespace nts {
 
@@ -21,23 +32,21 @@ public:
     void parse();
     void display();
     void simulate();
+    static bool _loop;
+    static void signalHandler(int signal);
     void loop();
-    class SystemCritical : public std::exception {
-    public:
-        SystemCritical(const std::string &msg) : msg(msg) {}
-        const char *what() const noexcept override { return msg.c_str(); }
-    private:
-        std::string msg;
-    };
-    class SystemWarning : public std::exception {
-    public:
-        SystemWarning(const std::string &msg) : msg(msg) {}
-        const char *what() const noexcept override { return msg.c_str(); }
-    private:
-        std::string msg;
-    };
 private:
     std::string _filename;
+    enum State {
+        Nothing,
+        Chipsets,
+        Links,
+    };
+    ComponentFactory _factory;
+    std::size_t _tick;
+    std::map<std::string, IComponent *> _inputs;
+    std::map<std::string, IComponent *> _outputs;
+    std::unordered_map<std::string, std::unique_ptr<IComponent>> _chipsets;
 };
 
 }
