@@ -7,10 +7,10 @@
 
 #include "Components/Basic/InputComponent.hpp"
 
-nts::InputComponent::InputComponent()
+nts::InputComponent::InputComponent(nts::Tristate value)
 {
     _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
-    _value = Undefined;
+    _value = value;
 }
 
 nts::InputComponent::~InputComponent()

@@ -7,6 +7,8 @@
 
 #include "ComponentFactory.hpp"
 
+nts::ComponentFactory nts::ComponentFactory::componentFactory;
+
 nts::ComponentFactory::ComponentFactory(void)
 {
     registerComponent("true", []() { return std::make_unique<TrueComponent>(); });
@@ -14,6 +16,10 @@ nts::ComponentFactory::ComponentFactory(void)
     registerComponent("input", []() { return std::make_unique<InputComponent>(); });
     registerComponent("output", []() { return std::make_unique<OutputComponent>(); });
     registerComponent("clock", []() { return std::make_unique<ClockComponent>(); });
+    registerComponent("and", []() { return std::make_unique<AndComponent>(); });
+    registerComponent("or", []() { return std::make_unique<OrComponent>(); });
+    registerComponent("not", []() { return std::make_unique<NotComponent>(); });
+    registerComponent("xor", []() { return std::make_unique<XorComponent>(); });
 }
 
 void nts::ComponentFactory::registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator)

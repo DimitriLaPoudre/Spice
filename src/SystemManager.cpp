@@ -88,7 +88,7 @@ void nts::SystemManager::parse()
                 throw SystemException::Critical("Invalid file syntaxe.");
             if (_chipsets.find(name) != _chipsets.end())
                 throw SystemException::Critical("Chipset already exists.");
-            _chipsets[name] = std::move(_factory.createComponent(type));
+            _chipsets[name] = std::move(ComponentFactory::componentFactory.createComponent(type));
             if (type == "input" || type == "clock")
                 _inputs[name] = _chipsets[name].get();
             if (type == "output")    

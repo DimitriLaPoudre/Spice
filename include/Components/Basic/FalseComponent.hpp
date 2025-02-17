@@ -14,7 +14,7 @@ namespace nts {
 
 class FalseComponent : public AComponent {
 public:
-    FalseComponent();
+    FalseComponent(void);
     ~FalseComponent();
     void simulate(std::size_t tick) override;
     nts::Tristate compute(std::size_t pin = 1) override;

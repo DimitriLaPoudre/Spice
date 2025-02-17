@@ -15,7 +15,7 @@ namespace nts {
 class ClockComponent : public AComponent
 {
 public:
-    ClockComponent();
+    ClockComponent(nts::Tristate value = nts::Tristate::Undefined);
     ~ClockComponent();
     void setValue(nts::Tristate value);
     void simulate(std::size_t tick) override;

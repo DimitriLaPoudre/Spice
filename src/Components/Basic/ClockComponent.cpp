@@ -7,14 +7,15 @@
 
 #include "Components/Basic/ClockComponent.hpp"
 
-nts::ClockComponent::ClockComponent()
+nts::ClockComponent::ClockComponent(nts::Tristate value)
 {
     _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
-    _value = Undefined;
+    _value = value;
 }
 
 nts::ClockComponent::~ClockComponent()
 {
+    
 }
 
 void nts::ClockComponent::setValue(nts::Tristate value)

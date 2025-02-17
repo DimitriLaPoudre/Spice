@@ -16,6 +16,10 @@
 #include "Components/Basic/InputComponent.hpp"
 #include "Components/Basic/OutputComponent.hpp"
 #include "Components/Basic/ClockComponent.hpp"
+#include "Components/Elementary/AndComponent.hpp"
+#include "Components/Elementary/OrComponent.hpp"
+#include "Components/Elementary/XorComponent.hpp"
+#include "Components/Elementary/NotComponent.hpp"
 
 namespace nts {
 
@@ -23,9 +27,10 @@ class ComponentFactory {
 public:
     ComponentFactory(void);
     ~ComponentFactory() = default;
-    void registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator);
+    static ComponentFactory componentFactory;
     std::unique_ptr<IComponent> createComponent(const std::string &type);
 private:
+    void registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator);
     std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> _components;
 };
 

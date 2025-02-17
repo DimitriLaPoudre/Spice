@@ -14,7 +14,7 @@ namespace nts {
 
 class InputComponent : public AComponent {
 public:
-    InputComponent();
+    InputComponent(nts::Tristate value = nts::Tristate::Undefined);
     ~InputComponent();
     void setValue(nts::Tristate value);
     void simulate(size_t tick) override;

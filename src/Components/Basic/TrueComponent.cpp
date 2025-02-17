@@ -7,13 +7,14 @@
 
 #include "Components/Basic/TrueComponent.hpp"
 
-nts::TrueComponent::TrueComponent()
+nts::TrueComponent::TrueComponent(void)
 {
     _chipsets.push_back(std::make_pair(this, std::make_pair(nullptr, 0)));
 }
 
 nts::TrueComponent::~TrueComponent()
 {
+    
 }
 
 void nts::TrueComponent::simulate(std::size_t tick)

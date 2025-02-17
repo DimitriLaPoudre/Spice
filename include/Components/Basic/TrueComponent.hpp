@@ -14,7 +14,7 @@ namespace nts {
 
 class TrueComponent : public AComponent {
 public:
-    TrueComponent();
+    TrueComponent(void);
     ~TrueComponent();
     void simulate(std::size_t tick) override;
     nts::Tristate compute(std::size_t pin = 1) override;

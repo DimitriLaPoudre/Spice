@@ -42,7 +42,6 @@ private:
         Chipsets,
         Links,
     };
-    ComponentFactory _factory;
     std::size_t _tick;
     std::map<std::string, IComponent *> _inputs;
     std::map<std::string, IComponent *> _outputs;

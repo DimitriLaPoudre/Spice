@@ -16,6 +16,10 @@ SRC = main.cpp \
 	  Components/Basic/TrueComponent.cpp \
 	  Components/Basic/FalseComponent.cpp \
 	  Components/Basic/ClockComponent.cpp \
+	  Components/Elementary/AndComponent.cpp \
+	  Components/Elementary/OrComponent.cpp \
+	  Components/Elementary/XorComponent.cpp \
+	  Components/Elementary/NotComponent.cpp \
 
 SRC_DIR = src/
 SRC_PATH = $(addprefix $(SRC_DIR), $(SRC))
