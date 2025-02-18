@@ -2,11 +2,11 @@
 ** EPITECH PROJECT, 2024
 ** tekspice [WSL: Ubuntu]
 ** File description:
-** SystemError.hpp
+** SystemExceptionr.hpp
 */
 
-#ifndef SYSTEMERROR_HPP_
-    #define SYSTEMERROR_HPP_
+#ifndef SYSTEMEXCEPTION_HPP_
+    #define SYSTEMEXCEPTION_HPP_
 
 #include <iostream>
 #include <exception>

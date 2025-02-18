@@ -33,16 +33,11 @@ nts::Tristate nts::XorComponent::compute(std::size_t pin)
     if (_isComputing == true)
         return value;
     _isComputing = true;
-    if (pin == 3) {
-        value = _chipsets[0].second.first->compute(_chipsets[0].second.second);
-        nts::Tristate tmp = _chipsets[1].second.first->compute(_chipsets[1].second.second);
-        if (value == nts::Tristate::Undefined || tmp == nts::Tristate::Undefined)
-            value = nts::Tristate::Undefined;
-        else
-            value = (value == tmp) ? nts::Tristate::False : nts::Tristate::True;
-    } else {
+    if (pin == 3)
+        nts::Xor(_chipsets[0].second.first->compute(_chipsets[0].second.second),
+        _chipsets[1].second.first->compute(_chipsets[1].second.second));
+    else
         value = _chipsets[pin - 1].second.first->compute(_chipsets[pin - 1].second.second);
-    }
     _isComputing = false;
     return value;
 }

@@ -20,6 +20,12 @@ nts::ComponentFactory::ComponentFactory(void)
     registerComponent("or", []() { return std::make_unique<OrComponent>(); });
     registerComponent("not", []() { return std::make_unique<NotComponent>(); });
     registerComponent("xor", []() { return std::make_unique<XorComponent>(); });
+    registerComponent("4001", []() { return std::make_unique<_4001Component>(); });
+    registerComponent("4011", []() { return std::make_unique<_4011Component>(); });
+    registerComponent("4030", []() { return std::make_unique<_4030Component>(); });
+    registerComponent("4069", []() { return std::make_unique<_4069Component>(); });
+    registerComponent("4071", []() { return std::make_unique<_4071Component>(); });
+    registerComponent("4081", []() { return std::make_unique<_4081Component>(); });
 }
 
 void nts::ComponentFactory::registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator)

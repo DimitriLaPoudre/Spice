@@ -20,6 +20,12 @@
 #include "Components/Elementary/OrComponent.hpp"
 #include "Components/Elementary/XorComponent.hpp"
 #include "Components/Elementary/NotComponent.hpp"
+#include "Components/Gate/4001Component.hpp"
+#include "Components/Gate/4011Component.hpp"
+#include "Components/Gate/4030Component.hpp"
+#include "Components/Gate/4069Component.hpp"
+#include "Components/Gate/4071Component.hpp"
+#include "Components/Gate/4081Component.hpp"
 
 namespace nts {
 

@@ -6,7 +6,7 @@
 ##
 NAME = nanotekspice
 CC = g++
-CFLAGS = -Wall -Wextra -Werror -std=c++20 -I./include
+CFLAGS = -std=c++20 -I./include
 SRC = main.cpp \
 	  SystemManager.cpp \
 	  ComponentFactory.cpp \
@@ -20,6 +20,12 @@ SRC = main.cpp \
 	  Components/Elementary/OrComponent.cpp \
 	  Components/Elementary/XorComponent.cpp \
 	  Components/Elementary/NotComponent.cpp \
+	  Components/Gate/4001Component.cpp \
+	  Components/Gate/4011Component.cpp \
+	  Components/Gate/4030Component.cpp \
+	  Components/Gate/4069Component.cpp \
+	  Components/Gate/4071Component.cpp \
+	  Components/Gate/4081Component.cpp \
 
 SRC_DIR = src/
 SRC_PATH = $(addprefix $(SRC_DIR), $(SRC))

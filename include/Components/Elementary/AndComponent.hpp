@@ -12,6 +12,15 @@
 
 namespace nts {
 
+static nts::Tristate And(nts::Tristate a, nts::Tristate b) {
+    if (a == nts::Tristate::False || b == nts::Tristate::False)
+        return nts::Tristate::False;
+    else if (a == nts::Tristate::True && b == nts::Tristate::True)
+        return nts::Tristate::True;
+    else 
+        return nts::Tristate::Undefined;
+}
+
 class AndComponent : public AComponent {
 public:
     AndComponent();

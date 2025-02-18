@@ -11,6 +11,13 @@
 #include "AComponent.hpp"
 
 namespace nts {
+    
+static nts::Tristate Xor(nts::Tristate a, nts::Tristate b) {
+    if (a == nts::Tristate::Undefined || b == nts::Tristate::Undefined)
+        return nts::Tristate::Undefined;
+    else
+        return (a == b) ? nts::Tristate::False : nts::Tristate::True;
+}
 
 class XorComponent : public AComponent {
 public:

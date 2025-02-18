@@ -32,15 +32,10 @@ nts::Tristate nts::NotComponent::compute(std::size_t pin)
     if (_isComputing == true)
         return value;
     _isComputing = true;
-    if (pin == 2) {
-        value = _chipsets[0].second.first->compute(_chipsets[0].second.second);
-        if (value == nts::Tristate::True)
-            value = nts::Tristate::False;
-        else if (value == nts::Tristate::False)
-            value = nts::Tristate::True;
-    } else {
+    if (pin == 2)
+        value = nts::Not(_chipsets[0].second.first->compute(_chipsets[0].second.second));
+    else
         value = _chipsets[pin - 1].second.first->compute(_chipsets[pin - 1].second.second);
-    }
     _isComputing = false;
     return value;
 }

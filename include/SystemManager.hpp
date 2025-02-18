@@ -20,7 +20,7 @@
 
 #include "IComponent.hpp"
 #include "ComponentFactory.hpp"
-#include "SystemError.hpp"
+#include "SystemException.hpp"
 
 namespace nts {
 

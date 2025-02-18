@@ -9,7 +9,7 @@
     #define ICOMPONENT_HPP_
 
 #include <iostream>
-#include "SystemError.hpp"
+#include "SystemException.hpp"
 
 namespace nts {
 

@@ -12,6 +12,15 @@
 
 namespace nts {
 
+static nts::Tristate Or(nts::Tristate a, nts::Tristate b) {
+    if (a == nts::Tristate::True || b == nts::Tristate::True)
+        return nts::Tristate::True;
+    else if (a == nts::Tristate::False && b == nts::Tristate::False)
+        return nts::Tristate::False;
+    else 
+        return nts::Tristate::Undefined;
+}
+
 class OrComponent : public AComponent {
 public:
     OrComponent(void);
