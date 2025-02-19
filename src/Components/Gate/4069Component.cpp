@@ -46,8 +46,8 @@ nts::Tristate nts::_4069Component::compute(std::size_t pin)
     _isComputing = true;
     if (pin == 2 || pin == 4 || pin == 6 || pin == 8 || pin == 10 || pin == 12)
         value = nts::Not((pin == 8 || pin == 10 || pin == 12)
-        ? _chipsets[pin - 2].second.first->compute(_chipsets[pin - 2].second.second)
-        : _chipsets[pin].second.first->compute(_chipsets[pin].second.second)
+        ? _chipsets[pin].second.first->compute(_chipsets[pin - 2].second.second)
+        : _chipsets[pin - 2].second.first->compute(_chipsets[pin - 2].second.second)
         );
     else
         value = _chipsets[pin - 1].second.first->compute(_chipsets[pin - 1].second.second);
