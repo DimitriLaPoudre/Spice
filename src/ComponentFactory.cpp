@@ -26,6 +26,7 @@ nts::ComponentFactory::ComponentFactory(void)
     registerComponent("4069", []() { return std::make_unique<_4069Component>(); });
     registerComponent("4071", []() { return std::make_unique<_4071Component>(); });
     registerComponent("4081", []() { return std::make_unique<_4081Component>(); });
+    registerComponent("4008", []() { return std::make_unique<_4008Component>(); });
 }
 
 void nts::ComponentFactory::registerComponent(const std::string &type, std::function<std::unique_ptr<IComponent>()> creator)

@@ -26,6 +26,15 @@
 #include "Components/Gate/4069Component.hpp"
 #include "Components/Gate/4071Component.hpp"
 #include "Components/Gate/4081Component.hpp"
+#include "Components/Advanced/4008Component.hpp"
+#include "Components/Advanced/4013Component.hpp"
+#include "Components/Advanced/4017Component.hpp"
+#include "Components/Advanced/4040Component.hpp"
+#include "Components/Advanced/4094Component.hpp"
+#include "Components/Advanced/4512Component.hpp"
+#include "Components/Advanced/4514Component.hpp"
+#include "Components/Advanced/4801Component.hpp"
+#include "Components/Advanced/2716Component.hpp"
 
 namespace nts {
 

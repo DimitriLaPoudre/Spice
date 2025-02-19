@@ -26,6 +26,15 @@ SRC = main.cpp \
 	  Components/Gate/4069Component.cpp \
 	  Components/Gate/4071Component.cpp \
 	  Components/Gate/4081Component.cpp \
+	  Components/Advanced/4008Component.cpp \
+	  Components/Advanced/4013Component.cpp \
+	  Components/Advanced/4017Component.cpp \
+	  Components/Advanced/4040Component.cpp \
+	  Components/Advanced/4094Component.cpp \
+	  Components/Advanced/4512Component.cpp \
+	  Components/Advanced/4514Component.cpp \
+	  Components/Advanced/4801Component.cpp \
+	  Components/Advanced/2716Component.cpp \
 
 SRC_DIR = src/
 SRC_PATH = $(addprefix $(SRC_DIR), $(SRC))

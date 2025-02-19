@@ -91,7 +91,7 @@ void nts::SystemManager::parse()
             _chipsets[name] = std::move(ComponentFactory::componentFactory.createComponent(type));
             if (type == "input" || type == "clock")
                 _inputs[name] = _chipsets[name].get();
-            if (type == "output")    
+            if (type == "output")
                 _outputs[name] = _chipsets[name].get();
 #ifdef DEBUG
             std::cout << "Type: " << type << " Name: " << name << " Addr: " << _chipsets[name].get() << std::endl;
