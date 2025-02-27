@@ -1,0 +1,9 @@
+.chipsets:
+input in
+output out
+nand gate
+
+.links:
+in:1 gate:1
+in:1 gate:2
+out:1 gate:3

@@ -8,19 +8,8 @@
 #ifndef SYSTEMMANAGER_HPP_
     #define SYSTEMMANAGER_HPP_
 
-#include <iostream>
-#include <csignal>
-#include <fstream>
-#include <sstream>
-#include <memory>
-#include <unordered_map>
-#include <map>
-#include <vector>
-#include <functional>
-
-#include "IComponent.hpp"
-#include "ComponentFactory.hpp"
 #include "SystemException.hpp"
+#include "ComponentFactory.hpp"
 
 namespace nts {
 
@@ -37,15 +26,8 @@ public:
     void loop();
 private:
     std::string _filename;
-    enum State {
-        Nothing,
-        Chipsets,
-        Links,
-    };
     std::size_t _tick;
-    std::map<std::string, IComponent *> _inputs;
-    std::map<std::string, IComponent *> _outputs;
-    std::unordered_map<std::string, std::unique_ptr<IComponent>> _chipsets;
+    std::unique_ptr<nts::Component> _project;
 };
 
 }
