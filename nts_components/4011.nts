@@ -1,0 +1,36 @@
+.chipsets:
+input in_01
+input in_02
+output out_03
+output out_04
+input in_05
+input in_06
+input ignored_1
+input in_08
+input in_09
+output out_10
+output out_11
+input in_12
+input in_13
+input ignored_2
+nand na_1
+nand na_2
+nand na_3
+nand na_4
+
+.links:
+in_01:1 na_1:1
+in_02:1 na_1:2
+out_03:1 na_1:3
+
+in_05:1 na_2:1
+in_06:1 na_2:2
+out_04:1 na_2:3
+
+in_08:1 na_3:1
+in_09:1 na_3:2
+out_10:1 na_3:3
+
+in_12:1 na_4:1
+in_13:1 na_4:2
+out_11:1 na_4:3
