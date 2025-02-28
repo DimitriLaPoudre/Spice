@@ -25,7 +25,7 @@ int nts::SystemManager::run(int ac, char **av)
     _filename = av[1];
     parse();
     std::string line;
-    simulate();
+    _project->compute(1);
     while (std::cout << "> " && getline(std::cin, line)) {
         if (line == "exit")
             break;
@@ -43,12 +43,12 @@ int nts::SystemManager::run(int ac, char **av)
             std::string value = line.substr(pos + 1);
             if (_project->getInputs().find(name) == _project->getInputs().end())
                 continue;
-            if (value == "0")
-                reinterpret_cast<nts::InputComponent *>(_project->getInputs()[name].second.get())->setValue(nts::Tristate::False);
-            if (value == "1")
-                reinterpret_cast<nts::InputComponent *>(_project->getInputs()[name].second.get())->setValue(nts::Tristate::True);
-            if (value == "U")
-                reinterpret_cast<nts::InputComponent *>(_project->getInputs()[name].second.get())->setValue(nts::Tristate::Undefined);
+            if (dynamic_cast<nts::ClockComponent *>(_project->getInputs()[name].second.get()))
+                dynamic_cast<nts::ClockComponent *>(_project->getInputs()[name].second.get())->setValue(
+                    (value == "U") ? nts::Tristate::Undefined : ((value == "1") ? nts::Tristate::True : nts::Tristate::False));
+            if (dynamic_cast<nts::InputComponent *>(_project->getInputs()[name].second.get()))
+                dynamic_cast<nts::InputComponent *>(_project->getInputs()[name].second.get())->setValue(
+                    (value == "U") ? nts::Tristate::Undefined : ((value == "1") ? nts::Tristate::True : nts::Tristate::False));
         }
     }
     return 0;

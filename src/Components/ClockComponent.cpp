@@ -29,7 +29,12 @@ void nts::ClockComponent::setLink(std::size_t pin, nts::IComponent &other, std::
 
 void nts::ClockComponent::setValue(nts::Tristate value)
 {
-    _value = value;
+    if (value == True)
+        _value = False;
+    else if (value == False)
+        _value = True;
+    else
+        _value = Undefined;
 }
 
 void nts::ClockComponent::simulate(std::size_t tick)
