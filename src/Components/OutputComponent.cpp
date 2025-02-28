@@ -8,7 +8,7 @@
 #include "Components/OutputComponent.hpp"
 #include "Components/InputComponent.hpp"
 
-nts::OutputComponent::OutputComponent(void) : _tick(0), _link(nullptr), _isComputing(false)
+nts::OutputComponent::OutputComponent(void) : _value(Undefined), _tick(0), _link(nullptr), _isComputing(false)
 {
 
 }
@@ -42,16 +42,16 @@ nts::Tristate nts::OutputComponent::compute(std::size_t pin)
     (void)pin;
     if (_isComputing) {
         _DEBUG << "Output is already computing." << std::endl;
-        return Undefined;
+        return _value;
     }
     if (_link == nullptr) {
         _DEBUG << "Output has no link to computing." << std::endl;
-        return Undefined;
+        return _value;
     }
     _isComputing = true;
     _DEBUG << "Output is computing." << std::endl;
-    nts::Tristate tmp = _link->compute(1);
-    _DEBUG << "Output has compute " << tmp << "." << std::endl;
+    _value = _link->compute(1);
+    _DEBUG << "Output has compute " << _value << "." << std::endl;
     _isComputing = false;
-    return tmp;
+    return _value;
 }

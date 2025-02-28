@@ -20,6 +20,7 @@ public:
     void simulate(std::size_t tick) override;
     nts::Tristate compute(std::size_t pin = 1) override;
 private:
+    nts::Tristate _value;
     std::size_t _tick;
     IComponent *_link;
     bool _isComputing;

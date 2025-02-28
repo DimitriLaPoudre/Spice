@@ -45,14 +45,14 @@ nts::Tristate nts::InputComponent::compute(size_t pin)
 {
     (void)pin;
     if (_isComputing)
-        return Undefined;
+        return _value;
     if (_link == nullptr) {
         _DEBUG << "Input returned " << _value << "." << std::endl;
         return _value;
     }
     _DEBUG << "Input is computing." << std::endl;
     _isComputing = true;
-    nts::Tristate tmp = _link->compute(1);
+    _value = _link->compute(1);
     _isComputing = false;
-    return tmp;
+    return _value;
 }

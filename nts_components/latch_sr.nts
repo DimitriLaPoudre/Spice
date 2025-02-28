@@ -1,0 +1,18 @@
+.chipsets:
+input r
+input s
+output q
+output qb
+nor no_1
+nor no_2
+not n
+
+
+.links:
+r:1 no_1:1
+no_2:3 no_1:2
+no_1:3 no_2:1
+s:1 no_2:2
+q:1 no_1:3
+n:1 no_1:3
+qb:1 n:2

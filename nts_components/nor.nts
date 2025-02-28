@@ -2,17 +2,11 @@
 input in_1
 input in_2
 output out
-nand gate
-or o_1
-or o_2
-not ngate_1
-not ngate_2
+or o
+not n
 
 .links:
-in_1:1 o_1:1
-in_2:1 o_2:1
-o_1:2 ngate_1:1
-o_2:2 ngate_2:1
-ngate_1:2 gate:1
-ngate_2:2 gate:2
-gate:3 out:1
+in_1:1 o:1
+in_2:1 o:2
+o:3 n:1
+n:2 out:1
