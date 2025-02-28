@@ -26,12 +26,10 @@ public:
     void simulate(std::size_t tick) override;
     nts::Tristate compute(std::size_t pin) override;
 private:
-    std::size_t _tick;
     std::map<std::string, std::shared_ptr<IComponent>> _chipsets;
     std::vector<std::shared_ptr<IComponent>> _pins;
     std::map<std::string, std::pair<nts::Tristate, std::shared_ptr<IComponent>>> _inputs;
     std::map<std::string, std::pair<nts::Tristate, std::shared_ptr<IComponent>>> _outputs;
-    bool _isComputing;
 };
 
 }

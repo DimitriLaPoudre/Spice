@@ -23,8 +23,8 @@ public:
 private:
     nts::Tristate _value;
     std::size_t _tick;
+    std::size_t _compute;
     IComponent *_link;
-    bool _isComputing;
 };
 
 }

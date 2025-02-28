@@ -8,7 +8,7 @@
 #include "Components/NandComponent.hpp"
 #include "ComponentFactory.hpp"
 
-nts::NandComponent::NandComponent(void) : _value(Undefined), _tick(0), _isComputing(false)
+nts::NandComponent::NandComponent(void) : _value(Undefined), _tick(0), _compute(0)
 {
     _components.push_back(nts::ComponentFactory::createComponent("input"));
     _components.push_back(nts::ComponentFactory::createComponent("input"));
@@ -49,14 +49,13 @@ void nts::NandComponent::simulate(std::size_t tick)
 nts::Tristate nts::NandComponent::compute(std::size_t pin)
 {
     (void)pin;
-    if (_isComputing)
+    if (_compute == _tick)
         return _value;
     _DEBUG << "Nand is computing." << std::endl;
-    _isComputing = true;
+    _compute = _tick;
     nts::Tristate tmp1 = _components[0]->compute(1);
     nts::Tristate tmp2 = _components[1]->compute(1);
     _DEBUG << "Nand get pin1: " << tmp1 << " and pin2: " << tmp2 << std::endl;
-    _isComputing = false;
     if (tmp1 == False || tmp2 == False)
         _value = True;
     else if (tmp1 == True && tmp2 == True)

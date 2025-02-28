@@ -22,8 +22,8 @@ public:
 private:
     nts::Tristate _value;
     std::size_t _tick;
+    std::size_t _compute;
     std::vector<std::unique_ptr<IComponent>> _components;
-    bool _isComputing;
 };
 
 }

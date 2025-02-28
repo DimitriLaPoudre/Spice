@@ -1,0 +1,104 @@
+.chipsets:
+output out_5
+output out_1
+output out_0
+output out_2
+output out_6
+output out_7
+output out_3
+input ign
+output out_8
+output out_4
+output out_9
+output out_s
+input cp1
+input cp0
+input mr
+not n
+or cp
+dlatch_r latch_1
+dlatch_r latch_2
+dlatch_r latch_3
+dlatch_r latch_4
+dlatch_r latch_5
+or o
+and a
+nor gate_0
+nor gate_1
+nor gate_2
+nor gate_3
+nor gate_4
+nor gate_5
+nor gate_6
+nor gate_7
+nor gate_8
+nor gate_9
+
+.links:
+cp1:1 n:1
+cp:1 n:2
+cp0:1 cp:2
+cp:3 latch_1:1
+cp:3 latch_2:1
+cp:3 latch_3:1
+cp:3 latch_4:1
+cp:3 latch_5:1
+
+mr:1 latch_1:3
+mr:1 latch_2:3
+mr:1 latch_3:3
+mr:1 latch_4:3
+mr:1 latch_5:3
+
+o:3 a:1
+
+latch_5:5 latch_1:2
+latch_1:4 latch_2:2
+latch_1:4 o:2
+latch_2:4 a:2
+a:3 latch_3:2
+latch_3:4 latch_4:2
+latch_3:4 o:1
+latch_4:4 latch_5:2
+
+gate_0:1 latch_5:4
+gate_0:2 latch_1:4
+out_0:1 gate_0:3
+
+gate_1:1 latch_2:4
+gate_1:2 latch_1:5
+out_1:1 gate_1:3
+
+gate_2:1 latch_2:5
+gate_2:2 latch_3:4
+out_2:1 gate_2:3
+
+gate_3:1 latch_4:4
+gate_3:2 latch_3:5
+out_3:1 gate_3:3
+
+gate_4:1 latch_5:4
+gate_4:2 latch_4:5
+out_4:1 gate_4:3
+
+gate_5:1 latch_1:5
+gate_5:2 latch_5:5
+out_5:1 gate_5:3
+
+gate_6:1 latch_1:4
+gate_6:2 latch_2:5
+out_6:1 gate_6:3
+
+gate_7:1 latch_2:4
+gate_7:2 latch_3:5
+out_7:1 gate_7:3
+
+gate_8:1 latch_4:5
+gate_8:2 latch_3:4
+out_8:1 gate_8:3
+
+gate_9:1 latch_4:4
+gate_9:2 latch_5:5
+out_9:1 gate_9:3
+
+out_s:1 latch_5:5

@@ -8,7 +8,7 @@
 #include "Components/Component.hpp"
 #include "ComponentFactory.hpp"
 
-nts::Component::Component(void) : _tick(0), _isComputing(false)
+nts::Component::Component(void)
 {
 
 }

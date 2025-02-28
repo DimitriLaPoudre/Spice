@@ -7,7 +7,7 @@
 
 #include "Components/InputComponent.hpp"
 
-nts::InputComponent::InputComponent(void) : _value(Undefined), _tick(0), _link(nullptr), _isComputing(false)
+nts::InputComponent::InputComponent(void) : _value(Undefined), _tick(0), _compute(0), _link(nullptr)
 {
 
 }
@@ -44,15 +44,14 @@ void nts::InputComponent::simulate(size_t tick)
 nts::Tristate nts::InputComponent::compute(size_t pin)
 {
     (void)pin;
-    if (_isComputing)
+    if (_compute == _tick)
         return _value;
     if (_link == nullptr) {
         _DEBUG << "Input returned " << _value << "." << std::endl;
         return _value;
     }
     _DEBUG << "Input is computing." << std::endl;
-    _isComputing = true;
+    _compute = _tick;
     _value = _link->compute(1);
-    _isComputing = false;
     return _value;
 }
