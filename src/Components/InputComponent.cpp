@@ -53,5 +53,6 @@ nts::Tristate nts::InputComponent::compute(size_t pin)
     _DEBUG << "Input is computing." << std::endl;
     _compute = _tick;
     _value = _link->compute(1);
+    _DEBUG << "Input relayed " << _value << "." << std::endl;
     return _value;
 }

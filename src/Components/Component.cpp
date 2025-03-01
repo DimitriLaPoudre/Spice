@@ -42,7 +42,7 @@ std::size_t nts::Component::nbPin(void)
 nts::IComponent &nts::Component::getChipset(std::string name)
 {
     if (_chipsets.find(name) == _chipsets.end())
-        throw nts::SystemException::Critical("Unknown name.");
+        throw nts::SystemException::Critical("Unknown name: " + name);
     return *_chipsets[name].get();
 }
 
@@ -77,15 +77,19 @@ void nts::Component::setLink(std::size_t pin, nts::IComponent &other, std::size_
 
 void nts::Component::simulate(std::size_t tick)
 {
-    for (auto &[key, output] : _outputs)
+    for (auto &[key, output] : _outputs) {
+        _DEBUG << key << " is simulating." << std::endl;
         output.second->simulate(tick);
+    }
 }
 
 nts::Tristate nts::Component::compute(std::size_t pin)
 {
     (void)pin;
-    for (auto &[key, output] : _outputs)
+    for (auto &[key, output] : _outputs) {
+        _DEBUG << key << " is computing." << std::endl;
         output.first = output.second->compute(1);
+    }
     for (auto &[key, input] : _inputs)
         input.first = input.second->compute(1);
     return Undefined;

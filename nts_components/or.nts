@@ -3,12 +3,14 @@ input in_1
 input in_2
 output out
 nand gate
-not ngate_1
-not ngate_2
+nand ngate_1
+nand ngate_2
 
 .links:
 in_1:1 ngate_1:1
+in_1:1 ngate_1:2
 in_2:1 ngate_2:1
-ngate_1:2 gate:1
-ngate_2:2 gate:2
+in_2:1 ngate_2:2
+ngate_1:3 gate:1
+ngate_2:3 gate:2
 gate:3 out:1

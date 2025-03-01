@@ -4,18 +4,20 @@ input in_2
 output out
 and agate_1
 and agate_2
-not ngate_1
-not ngate_2
+nand ngate_1
+nand ngate_2
 or ogate
 
 .links:
 in_1:1 ngate_1:1
-ngate_1:2 agate_1:1
+in_1:1 ngate_1:2
+ngate_1:3 agate_1:1
 in_2:1 agate_1:2
 agate_1:3 ogate:1
 
 in_2:1 ngate_2:1
-ngate_2:2 agate_2:1
+in_2:1 ngate_2:2
+ngate_2:3 agate_2:1
 in_1:1 agate_2:2
 agate_2:3 ogate:2
 

@@ -29,12 +29,14 @@ int nts::SystemManager::run(int ac, char **av)
     while (std::cout << "> " && getline(std::cin, line)) {
         if (line == "exit")
             break;
-        if (line == "display")
+        else if (line == "display")
             display();
-        if (line == "simulate")
+        else if (line == "simulate")
             simulate();
-        if (line == "loop")
+        else if (line == "loop")
             loop();
+        else if (line == "clear")
+            clear();
         else {
             size_t pos = line.find('=');
             if (pos == std::string::npos)
@@ -61,7 +63,7 @@ void nts::SystemManager::parse()
 
 void nts::SystemManager::display()
 {
-    std::cout << "ticks: " << _tick << std::endl;
+    std::cout << "tick: " << _tick << std::endl;
     if (!_project->getInputs().empty()) {
         std::cout << "input(s):" << std::endl;
         for (auto &[key, input] : _project->getInputs()) {
@@ -103,5 +105,15 @@ void nts::SystemManager::loop()
     while (nts::SystemManager::_loop == true) {
         simulate();
         display();
+    }
+}
+
+void nts::SystemManager::clear()
+{
+    for (auto &[key, input] : _project->getInputs()) {
+        if (dynamic_cast<nts::ClockComponent *>(input.second.get()))
+            dynamic_cast<nts::ClockComponent *>(input.second.get())->setValue(nts::Tristate::False);
+        if (dynamic_cast<nts::InputComponent *>(input.second.get()))
+            dynamic_cast<nts::InputComponent *>(input.second.get())->setValue(nts::Tristate::False);
     }
 }

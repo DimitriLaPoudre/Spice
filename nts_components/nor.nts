@@ -3,10 +3,11 @@ input in_1
 input in_2
 output out
 or o
-not n
+nand n
 
 .links:
 in_1:1 o:1
 in_2:1 o:2
 o:3 n:1
-n:2 out:1
+o:3 n:2
+n:3 out:1

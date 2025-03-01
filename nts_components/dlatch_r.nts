@@ -4,23 +4,39 @@ input d
 input r
 output q
 output qb
-latch_sr latch
-not n
-and a_1
-and a_2
-or o
+nand not_1
+nand nand_1
+nand nand_2
+nand loop_1
+nand loop_2
+nand not_2
+nand n_reset
+and a_reset
+or o_set
 
 .links:
-c:1 a_1:1
-d:1 a_1:2
+d:1 nand_1:1
+c:1 nand_1:2
 
-d:1 n:1
-c:1 a_2:1
-n:2 a_2:2
-a_2:3 o:1
-r:1 o:2
+c:1 nand_2:1
+d:1 not_1:1
+d:1 not_1:2
+not_1:3 nand_2:2
 
-latch:1 o:3
-latch:2 a_1:3
-q:1 latch:3
-qb:1 latch:4
+nand_1:3 o_set:1
+
+r:1 n_reset:1
+r:1 n_reset:2
+n_reset:3 a_reset:1
+nand_2:3 a_reset:2
+r:1 o_set:2
+
+o_set:3 loop_1:1
+loop_2:3 loop_1:2
+a_reset:3 loop_2:2
+loop_1:3 loop_2:1
+
+loop_1:3 q:1
+loop_1:3 not_2:1
+loop_1:3 not_2:2
+not_2:3 qb:1

@@ -24,6 +24,7 @@ public:
     static bool _loop;
     static void signalHandler(int signal);
     void loop();
+    void clear();
 private:
     std::string _filename;
     std::size_t _tick;

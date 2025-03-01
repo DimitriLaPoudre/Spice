@@ -55,12 +55,12 @@ nts::Tristate nts::NandComponent::compute(std::size_t pin)
     _compute = _tick;
     nts::Tristate tmp1 = _components[0]->compute(1);
     nts::Tristate tmp2 = _components[1]->compute(1);
-    _DEBUG << "Nand get pin1: " << tmp1 << " and pin2: " << tmp2 << std::endl;
     if (tmp1 == False || tmp2 == False)
         _value = True;
     else if (tmp1 == True && tmp2 == True)
         _value = False;
     else
         _value = Undefined;
+    _DEBUG << "Nand get pin1: " << tmp1 << " and pin2: " << tmp2  << " and returned: " << _value << std::endl;
     return _value;
 }
