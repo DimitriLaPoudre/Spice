@@ -1,0 +1,10 @@
+.chipsets:
+input c
+input t
+input r
+output q
+output qb
+dlatch_r tmp
+dlatch_r act
+
+.links:

@@ -1,0 +1,93 @@
+.chipsets:
+output out_11
+output out_05
+output out_04
+output out_06
+output out_03
+output out_02
+output out_01
+input ignored_1
+output out_00
+input cl_clock
+input in_reset
+output out_08
+output out_07
+output out_09
+output out_10
+input ignored_2
+not n
+tflipflop_r ff_1
+tflipflop_r ff_2
+tflipflop_r ff_3
+tflipflop_r ff_4
+tflipflop_r ff_5
+tflipflop_r ff_6
+tflipflop_r ff_7
+tflipflop_r ff_8
+tflipflop_r ff_9
+tflipflop_r ff_10
+tflipflop_r ff_11
+tflipflop_r ff_12
+
+.links:
+in_reset:1 ff_1:3
+in_reset:1 ff_2:3
+in_reset:1 ff_3:3
+in_reset:1 ff_4:3
+in_reset:1 ff_5:3
+in_reset:1 ff_6:3
+in_reset:1 ff_7:3
+in_reset:1 ff_8:3
+in_reset:1 ff_9:3
+in_reset:1 ff_10:3
+in_reset:1 ff_11:3
+in_reset:1 ff_12:3
+
+cl_clock:1 ff_1:1
+cl_clock:1 ff_1:2
+
+ff_1:4 out_00:1
+ff_1:4 ff_2:1
+ff_1:5 ff_2:2
+
+ff_2:4 out_01:1
+ff_2:4 ff_3:1
+ff_2:5 ff_3:2
+
+ff_3:4 out_02:1
+ff_3:4 ff_4:1
+ff_3:5 ff_4:2
+
+ff_4:4 out_03:1
+ff_4:4 ff_5:1
+ff_4:5 ff_5:2
+
+ff_5:4 out_04:1
+ff_5:4 ff_6:1
+ff_5:5 ff_6:2
+
+ff_6:4 out_05:1
+ff_6:4 ff_7:1
+ff_6:5 ff_7:2
+
+ff_7:4 out_06:1
+ff_7:4 ff_8:1
+ff_7:5 ff_8:2
+
+ff_8:4 out_07:1
+ff_8:4 ff_9:1
+ff_8:5 ff_9:2
+
+ff_9:4 out_08:1
+ff_9:4 ff_10:1
+ff_9:5 ff_10:2
+
+ff_10:4 out_09:1
+ff_10:4 ff_11:1
+ff_10:5 ff_11:2
+
+ff_11:4 out_10:1
+ff_11:4 ff_12:1
+ff_11:5 ff_12:2
+
+ff_12:4 out_11:1

@@ -17,11 +17,11 @@ input mr
 input ignored_2
 not n
 and cp
-flipflop_r latch_1
-flipflop_r latch_2
-flipflop_r latch_3
-flipflop_r latch_4
-flipflop_r latch_5
+dflipflop_r latch_1
+dflipflop_r latch_2
+dflipflop_r latch_3
+dflipflop_r latch_4
+dflipflop_r latch_5
 or o
 and a
 nor gate_0
