@@ -14,8 +14,8 @@ output out_2_qb
 output out_2_q
 input ign_2
 
-dlatch_sr latch_1
-dlatch_sr latch_2
+flipflop_sr latch_1
+flipflop_sr latch_2
 
 .links:
 latch_1:1 cl_1_clock:1

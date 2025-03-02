@@ -16,12 +16,12 @@ input cp0
 input mr
 input ignored_2
 not n
-or cp
-dlatch_r latch_1
-dlatch_r latch_2
-dlatch_r latch_3
-dlatch_r latch_4
-dlatch_r latch_5
+and cp
+flipflop_r latch_1
+flipflop_r latch_2
+flipflop_r latch_3
+flipflop_r latch_4
+flipflop_r latch_5
 or o
 and a
 nor gate_0
@@ -62,8 +62,8 @@ latch_3:4 latch_4:2
 latch_3:4 o:1
 latch_4:4 latch_5:2
 
-gate_0:1 latch_5:4
-gate_0:2 latch_1:4
+gate_0:1 latch_1:4
+gate_0:2 latch_5:4
 out_0:1 gate_0:3
 
 gate_1:1 latch_2:4
