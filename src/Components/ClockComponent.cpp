@@ -7,7 +7,7 @@
 
 #include "Components/ClockComponent.hpp"
 
-nts::ClockComponent::ClockComponent(void) : _value(Undefined), _tick(1)
+nts::ClockComponent::ClockComponent(void) : _value(Undefined), _tick(0)
 {
 
 }

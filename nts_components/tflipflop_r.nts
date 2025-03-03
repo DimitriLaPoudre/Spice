@@ -4,14 +4,24 @@ input t
 input r
 output q
 output qb
-dflipflop_r ff
 xor x
+nand not
+dlatch_r tmp
+dlatch_r act
 
 .links:
-c:1 ff:1
+c:1 not:1
+c:1 not:2
+not:3 tmp:1
+c:1 act:1
+
 t:1 x:1
-ff:4 x:2
-x:3 ff:2
-r:1 ff:3
-ff:4 q:1
-ff:5 qb:1
+act:4 x:2
+x:3 tmp:2
+tmp:4 act:2
+
+r:1 tmp:3
+r:1 act:3
+
+act:4 q:1
+act:5 qb:1

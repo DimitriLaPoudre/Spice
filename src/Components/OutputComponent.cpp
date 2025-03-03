@@ -8,7 +8,7 @@
 #include "Components/OutputComponent.hpp"
 #include "Components/InputComponent.hpp"
 
-nts::OutputComponent::OutputComponent(void) : _value(Undefined), _tick(1), _compute(0), _link(nullptr)
+nts::OutputComponent::OutputComponent(void) : _value(Undefined), _tick(0), _compute(1), _link(nullptr)
 {
 
 }
