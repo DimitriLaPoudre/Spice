@@ -8,7 +8,7 @@
 #include "Components/NandComponent.hpp"
 #include "ComponentFactory.hpp"
 
-nts::NandComponent::NandComponent(void) : _value(Undefined), _tick(0), _compute(0)
+nts::NandComponent::NandComponent(void) : _value(Undefined), _tick(1), _compute(0)
 {
     _components.push_back(nts::ComponentFactory::createComponent("input"));
     _components.push_back(nts::ComponentFactory::createComponent("input"));
