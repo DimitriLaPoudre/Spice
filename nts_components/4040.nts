@@ -43,51 +43,52 @@ in_reset:1 ff_10:3
 in_reset:1 ff_11:3
 in_reset:1 ff_12:3
 
-cl_clock:1 ff_1:1
+cl_clock:1 n:1
+n:2 ff_1:1
 cl_clock:1 ff_1:2
 
 ff_1:4 out_00:1
-ff_1:4 ff_2:1
-ff_1:5 ff_2:2
+ff_1:5 ff_2:1
+ff_1:4 ff_2:2
 
 ff_2:4 out_01:1
-ff_2:4 ff_3:1
-ff_2:5 ff_3:2
+ff_2:5 ff_3:1
+ff_2:4 ff_3:2
 
 ff_3:4 out_02:1
-ff_3:4 ff_4:1
-ff_3:5 ff_4:2
+ff_3:5 ff_4:1
+ff_3:4 ff_4:2
 
 ff_4:4 out_03:1
-ff_4:4 ff_5:1
-ff_4:5 ff_5:2
+ff_4:5 ff_5:1
+ff_4:4 ff_5:2
 
 ff_5:4 out_04:1
-ff_5:4 ff_6:1
-ff_5:5 ff_6:2
+ff_5:5 ff_6:1
+ff_5:4 ff_6:2
 
 ff_6:4 out_05:1
-ff_6:4 ff_7:1
-ff_6:5 ff_7:2
+ff_6:5 ff_7:1
+ff_6:4 ff_7:2
 
 ff_7:4 out_06:1
-ff_7:4 ff_8:1
-ff_7:5 ff_8:2
+ff_7:5 ff_8:1
+ff_7:4 ff_8:2
 
 ff_8:4 out_07:1
-ff_8:4 ff_9:1
-ff_8:5 ff_9:2
+ff_8:5 ff_9:1
+ff_8:4 ff_9:2
 
 ff_9:4 out_08:1
-ff_9:4 ff_10:1
-ff_9:5 ff_10:2
+ff_9:5 ff_10:1
+ff_9:4 ff_10:2
 
 ff_10:4 out_09:1
-ff_10:4 ff_11:1
-ff_10:5 ff_11:2
+ff_10:5 ff_11:1
+ff_10:4 ff_11:2
 
 ff_11:4 out_10:1
-ff_11:4 ff_12:1
-ff_11:5 ff_12:2
+ff_11:5 ff_12:1
+ff_11:4 ff_12:2
 
 ff_12:4 out_11:1

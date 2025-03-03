@@ -4,7 +4,14 @@ input t
 input r
 output q
 output qb
-dlatch_r tmp
-dlatch_r act
+dflipflop_r ff
+xor x
 
 .links:
+c:1 ff:1
+t:1 x:1
+ff:4 x:2
+x:3 ff:2
+r:1 ff:3
+ff:4 q:1
+ff:5 qb:1
