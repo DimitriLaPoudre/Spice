@@ -1,0 +1,20 @@
+.chipsets:
+input c
+input d
+output q
+output qb
+nand not
+dlatch tmp
+dlatch act
+
+.links:
+c:1 not:1
+c:1 not:2
+not:3 tmp:1
+c:1 act:1
+
+d:1 tmp:2
+tmp:3 act:2
+
+act:3 q:1
+act:4 qb:1
