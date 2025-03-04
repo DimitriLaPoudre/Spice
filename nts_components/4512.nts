@@ -1,0 +1,107 @@
+.chipsets:
+input in_0
+input in_1
+input in_2
+input in_3
+input in_4
+input in_5
+input in_6
+input ignored_1
+input in_7
+input inhibit
+input in_a
+input in_b
+input in_c
+output out_data
+input enable
+input ignored_2
+not n_a
+not n_b
+not n_c
+and a_0
+or o_a1
+and a_1
+and a_2
+or o_a2
+and a_3
+and a_4
+or o_a3
+and a_5
+and a_6
+or o_a4
+and a_7
+and b_0
+or o_b1
+and b_1
+and b_2
+or o_b2
+and b_3
+and c_0
+or o_c1
+and c_1
+not n_i
+and and_i
+not n_oe
+and and_oe
+
+.links:
+in_a:1 n_a:1
+in_b:1 n_b:1
+in_c:1 n_c:1
+
+in_0:1 a_0:1
+n_a:2 a_0:2
+a_0:3 o_a1:1
+in_1:1 a_1:1
+in_a:1 a_1:2
+a_1:3 o_a1:2
+
+in_2:1 a_2:1
+n_a:2 a_2:2
+a_2:3 o_a2:1
+in_3:1 a_3:1
+in_a:1 a_3:2
+a_3:3 o_a2:2
+
+in_4:1 a_4:1
+n_a:2 a_4:2
+a_4:3 o_a3:1
+in_5:1 a_5:1
+in_a:1 a_5:2
+a_5:3 o_a3:2
+
+in_6:1 a_6:1
+n_a:2 a_6:2
+a_6:3 o_a4:1
+in_7:1 a_7:1
+in_a:1 a_7:2
+a_7:3 o_a4:2
+
+o_a1:3 b_0:1
+n_b:2 b_0:2
+b_0:3 o_b1:1
+o_a2:1 b_1:1
+in_b:1 b_1:2
+b_1:3 o_b1:2
+
+o_a3:3 b_2:1
+n_b:2 b_2:2
+b_2:3 o_b2:1
+o_a4:1 b_3:1
+in_b:1 b_3:2
+b_3:3 o_b2:2
+
+o_b1:3 c_0:1
+n_c:2 c_0:2
+b_0:3 o_c1:1
+o_b2:1 c_1:1
+in_c:1 c_1:2
+c_1:3 o_c1:2
+
+o_c1:3 and_i:1
+inhibit:1 n_i:1
+n_i:2 and_i:2
+and_i:3 and_oe:1
+enable:1 n_oe:1
+n_oe:2 and_oe:2
+and_oe:3 out_data:1
