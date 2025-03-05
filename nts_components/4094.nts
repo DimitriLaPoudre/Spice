@@ -26,15 +26,15 @@ shift shift_7
 dlatch latch
 
 .links:
-c:1 shift_0:1
-c:1 shift_1:1
-c:1 shift_2:1
-c:1 shift_3:1
-c:1 shift_4:1
-c:1 shift_5:1
-c:1 shift_6:1
-c:1 shift_7:1
-c:1 latch:1
+clock:1 shift_0:1
+clock:1 shift_1:1
+clock:1 shift_2:1
+clock:1 shift_3:1
+clock:1 shift_4:1
+clock:1 shift_5:1
+clock:1 shift_6:1
+clock:1 shift_7:1
+clock:1 latch:1
 
 strobe:1 shift_0:3
 strobe:1 shift_1:3

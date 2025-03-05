@@ -64,23 +64,19 @@ void nts::SystemManager::parse()
 void nts::SystemManager::display()
 {
     std::cout << "tick: " << _tick << std::endl;
-    if (!_project->getInputs().empty()) {
-        std::cout << "input(s):" << std::endl;
-        for (auto &[key, input] : _project->getInputs()) {
-            if (input.first == nts::Tristate::Undefined)
-                std::cout << "  " << key << ": U" << std::endl;
-            else
-                std::cout << "  " << key << ": " << input.first << std::endl;
-        }
+    std::cout << "input(s):" << std::endl;
+    for (auto &[key, input] : _project->getInputs()) {
+        if (input.first == nts::Tristate::Undefined)
+            std::cout << "  " << key << ": U" << std::endl;
+        else
+            std::cout << "  " << key << ": " << input.first << std::endl;
     }
-    if (!_project->getOutputs().empty()) {
-        std::cout << "output(s):" << std::endl;
-        for (auto &[key, output] : _project->getOutputs()) {
-            if (output.first == nts::Tristate::Undefined)
-                std::cout << "  " << key << ": U" << std::endl;
-            else
-                std::cout << "  " << key << ": " << output.first << std::endl;
-        }
+    std::cout << "output(s):" << std::endl;
+    for (auto &[key, output] : _project->getOutputs()) {
+        if (output.first == nts::Tristate::Undefined)
+            std::cout << "  " << key << ": U" << std::endl;
+        else
+            std::cout << "  " << key << ": " << output.first << std::endl;
     }
 }
 
