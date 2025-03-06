@@ -1,7 +1,6 @@
 .chipsets:
 input c
 input d
-input r
 input s
 input r
 output q

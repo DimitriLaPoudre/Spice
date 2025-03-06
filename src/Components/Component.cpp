@@ -17,7 +17,7 @@ void nts::Component::addChipset(std::string name, std::string type)
 {
     _DEBUG << ".chipsets add " << type << " with name: " << name << std::endl;
     if (_chipsets.find(name) != _chipsets.end())
-        throw nts::SystemException::Critical("Chipset already exists.");
+        throw nts::SystemException::Critical("Chipset already " + name + " exists.");
     _chipsets[name] = std::move(nts::ComponentFactory::createComponent(type));
     if (type == "input" || type == "clock" || type == "output") {
         _pins.push_back(_chipsets[name]);
