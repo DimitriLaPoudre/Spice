@@ -25,9 +25,9 @@ public:
     static void signalHandler(int signal);
     void loop();
     void clear();
+    static std::size_t _tick;
 private:
     std::string _filename;
-    std::size_t _tick;
     std::unique_ptr<nts::Component> _project;
 };
 

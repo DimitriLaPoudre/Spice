@@ -6,8 +6,9 @@
 */
 
 #include "Components/InputComponent.hpp"
+#include "SystemManager.hpp"
 
-nts::InputComponent::InputComponent(void) : _value(Undefined), _tick(0), _compute(1), _link(nullptr)
+nts::InputComponent::InputComponent(void) : _value(Undefined), _compute(std::string::npos), _computing(false), _me(false), _link(nullptr)
 {
 
 }
@@ -33,26 +34,56 @@ void nts::InputComponent::setValue(nts::Tristate value)
 
 void nts::InputComponent::simulate(size_t tick)
 {
-    if (tick == _tick)
-        return;
+    (void) tick;
+#ifdef DEBUG
     _DEBUG << "Input is simulating." << std::endl;
-    _tick = tick;
-    if (_link != nullptr)
-        return _link->simulate(tick);
+#endif
+}
+
+bool nts::InputComponent::isComputing(void)
+{
+    return (_compute != nts::SystemManager::_tick);
 }
 
 nts::Tristate nts::InputComponent::compute(size_t pin)
 {
     (void)pin;
-    if (_compute == _tick)
-        return _value;
-    if (_link == nullptr) {
+#ifdef DEBUG
+    if (_computing)
+        _DEBUG << "Input is already computing." << std::endl;
+    else if (_compute == nts::SystemManager::_tick)
+        _DEBUG << "Input already compute this tick" << std::endl;
+    else if (_link == nullptr)
         _DEBUG << "Input returned " << _value << "." << std::endl;
+    else
+        _DEBUG << "Input: " << this << " is computing " << _link << " because _compute=" << _compute << " and _tick=" << nts::SystemManager::_tick << std::endl;
+#endif
+    if (_compute == nts::SystemManager::_tick || _computing == true) {
+        _me = _computing;
         return _value;
     }
-    _DEBUG << "Input is computing." << std::endl;
-    _compute = _tick;
+    if (_link == nullptr) {
+        _compute = nts::SystemManager::_tick;
+        return _value;
+    }
+    _computing = true;
     _value = _link->compute(1);
+    _computing = false;
+
+    if (!_link->isComputing() || _me == true) {
+        _me = false;
+        _compute = nts::SystemManager::_tick;
+    }
+
+#ifdef DEBUG
     _DEBUG << "Input relayed " << _value << "." << std::endl;
+    if (_me)
+        _DEBUG << "and Value is verified now" << std::endl;
+    else if (!_link->isComputing())
+        _DEBUG << "and Value is verified" << std::endl;
+    else
+        _DEBUG << "and Value not verified." << std::endl;
+    _DEBUG << "Input _compute: " << _compute << " and _me: " << _me << std::endl;
+#endif
     return _value;
 }

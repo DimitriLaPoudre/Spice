@@ -7,7 +7,6 @@ nand n_r
 nand n_s
 nand na_1
 nand na_2
-nand n
 
 .links:
 r:1 n_r:1
@@ -22,6 +21,4 @@ n_r:3 na_2:1
 na_1:3 na_2:2
 
 q:1 na_1:3
-n:1 na_1:3
-n:2 na_1:3
-qb:1 n:3
+qb:1 na_2:3

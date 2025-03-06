@@ -29,13 +29,22 @@ void nts::TrueComponent::setLink(std::size_t pin, nts::IComponent &other, std::s
 
 void nts::TrueComponent::simulate(std::size_t tick)
 {
-    _DEBUG << "True is simulating." << std::endl;
     (void)tick;
+#ifdef DEBUG
+    _DEBUG << "True is simulating." << std::endl;
+#endif
+}
+
+bool nts::TrueComponent::isComputing(void)
+{
+    return false;
 }
 
 nts::Tristate nts::TrueComponent::compute(std::size_t pin)
 {
-    _DEBUG << "True is computing." << std::endl;
     (void)pin;
+#ifdef DEBUG
+    _DEBUG << "True is computing." << std::endl;
+#endif
     return True;
 }

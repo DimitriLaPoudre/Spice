@@ -8,7 +8,7 @@
 #include "Components/NandComponent.hpp"
 #include "ComponentFactory.hpp"
 
-nts::NandComponent::NandComponent(void) : _value(Undefined), _tick(0), _compute(1)
+nts::NandComponent::NandComponent(void) : _value(Undefined)
 {
     _components.push_back(nts::ComponentFactory::createComponent("input"));
     _components.push_back(nts::ComponentFactory::createComponent("input"));
@@ -38,21 +38,23 @@ void nts::NandComponent::setLink(std::size_t pin, nts::IComponent &other, std::s
 
 void nts::NandComponent::simulate(std::size_t tick)
 {
-    if (tick == _tick)
-        return;
+    (void) tick;
+#ifdef DEBUG
     _DEBUG << "Nand is simulating." << std::endl;
-    _tick = tick;
-    _components[0]->simulate(tick);
-    _components[1]->simulate(tick);
+#endif
+}
+
+bool nts::NandComponent::isComputing(void)
+{
+    return (_components[0]->isComputing() || _components[1]->isComputing());
 }
 
 nts::Tristate nts::NandComponent::compute(std::size_t pin)
 {
     (void)pin;
-    if (_compute == _tick)
-        return _value;
+#ifdef DEBUG
     _DEBUG << "Nand is computing." << std::endl;
-    _compute = _tick;
+#endif
     nts::Tristate tmp1 = _components[0]->compute(1);
     nts::Tristate tmp2 = _components[1]->compute(1);
     if (tmp1 == False || tmp2 == False)
@@ -61,6 +63,12 @@ nts::Tristate nts::NandComponent::compute(std::size_t pin)
         _value = False;
     else
         _value = Undefined;
+#ifdef DEBUG
     _DEBUG << "Nand get pin1: " << tmp1 << " and pin2: " << tmp2  << " and returned: " << _value << std::endl;
+    if (isComputing())
+        _DEBUG << "and Value is not verified." << std::endl;
+    else
+        _DEBUG << "and Value is verified." << std::endl;
+#endif
     return _value;
 }

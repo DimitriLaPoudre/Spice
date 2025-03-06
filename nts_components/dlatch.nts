@@ -3,21 +3,20 @@ input d
 input s
 output q
 output qb
-nand not_1
+nand not
 nand nand_1
 nand nand_2
 nand loop_1
 nand loop_2
-nand not_2
 
 .links:
 d:1 nand_1:1
 s:1 nand_1:2
 
 s:1 nand_2:1
-d:1 not_1:1
-d:1 not_1:2
-not_1:3 nand_2:2
+d:1 not:1
+d:1 not:2
+not:3 nand_2:2
 
 nand_1:3 loop_1:1
 loop_2:3 loop_1:2
@@ -25,6 +24,4 @@ nand_2:3 loop_2:2
 loop_1:3 loop_2:1
 
 loop_1:3 q:1
-loop_1:3 not_2:1
-loop_1:3 not_2:2
-not_2:3 qb:1
+loop_2:3 qb:1

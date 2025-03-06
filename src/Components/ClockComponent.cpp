@@ -7,7 +7,7 @@
 
 #include "Components/ClockComponent.hpp"
 
-nts::ClockComponent::ClockComponent(void) : _value(Undefined), _tick(0)
+nts::ClockComponent::ClockComponent(void) : _value(Undefined)
 {
 
 }
@@ -39,18 +39,25 @@ void nts::ClockComponent::setValue(nts::Tristate value)
 
 void nts::ClockComponent::simulate(std::size_t tick)
 {
-    if (tick == _tick)
-        return;
+    (void)tick;
+#ifdef DEBUG
     _DEBUG << "Clock is simulating." << std::endl;
-    _tick = tick;
+#endif
     if (_value == Undefined)
         return;
     _value = (_value == True) ? False : True;
 }
 
+bool nts::ClockComponent::isComputing(void)
+{
+    return false;
+}
+
 nts::Tristate nts::ClockComponent::compute(std::size_t pin)
 {
-    _DEBUG << "Clock is computing." << std::endl;
     (void)pin;
+#ifdef DEBUG
+    _DEBUG << "Clock is computing." << std::endl;
+#endif
     return _value;
 }

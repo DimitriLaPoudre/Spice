@@ -7,7 +7,9 @@
 
 #include "SystemManager.hpp"
 
-nts::SystemManager::SystemManager(void) : _filename(""), _tick(0), _project(nullptr)
+std::size_t nts::SystemManager::_tick = 0;
+
+nts::SystemManager::SystemManager(void) : _filename(""), _project(nullptr)
 {
 
 }
