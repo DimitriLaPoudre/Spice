@@ -20,14 +20,14 @@ dflipflop_sr latch_2
 .links:
 latch_1:1 cl_1_clock:1
 latch_1:2 in_1_data:1
-latch_1:3 in_1_set:1
-latch_1:4 in_1_reset:1
+latch_1:3 in_1_reset:1
+latch_1:4 in_1_set:1
 out_1_q:1 latch_1:5
 out_1_qb:1 latch_1:6
 
 latch_2:1 cl_2_clock:1
 latch_2:2 in_2_data:1
-latch_2:3 in_2_set:1
-latch_2:4 in_2_reset:1
+latch_2:3 in_2_reset:1
+latch_2:4 in_2_set:1
 out_2_q:1 latch_2:5
 out_2_qb:1 latch_2:6
