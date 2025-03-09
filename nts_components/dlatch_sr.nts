@@ -1,8 +1,8 @@
 .chipsets:
 input c
 input d
-input s
 input r
+input s
 output q
 output qb
 nand not

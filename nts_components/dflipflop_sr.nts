@@ -1,8 +1,8 @@
 .chipsets:
 input c
 input d
-input s
 input r
+input s
 output q
 output qb
 dlatch_sr tmp
@@ -18,11 +18,11 @@ c:1 act:1
 d:1 tmp:2
 tmp:4 act:2
 
-s:1 tmp:3
-s:1 act:3
+r:1 tmp:3
+r:1 act:3
 
-r:1 tmp:4
-r:1 act:4
+s:1 tmp:4
+s:1 act:4
 
-act:4 q:1
-act:5 qb:1
+act:5 q:1
+act:6 qb:1
